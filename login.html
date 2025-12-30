@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Page Title -->
+    <title>Login - Library Management System</title>
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header section: dynamically loaded by JavaScript -->
+    <header></header>
+
+    <!-- Main content of the page -->
+    <main>
+        <!-- Login Hero Section -->
+        <section class="login-hero">
+            <div class="container">
+                <h1>Admin Login</h1>
+                <p>Access the administration dashboard.</p>
+            </div>
+        </section>
+
+        <!-- Login Form Section -->
+        <section class="login-form-section">
+            <div class="container">
+                <!-- Admin Login Form -->
+                <form id="loginForm" class="library-form">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                    <!-- Message display area for login status -->
+                    <p id="loginMessage" class="message"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer section: dynamically loaded by JavaScript -->
+    <footer></footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" title="Go to top">Top</button>
+    <!-- Main JavaScript file -->
+    <script src="js/script.js"></script>
+</body>
+</html>

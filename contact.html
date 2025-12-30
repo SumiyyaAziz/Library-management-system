@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Page Title -->
+    <title>Contact Us - Library Management System</title>
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header section: dynamically loaded by JavaScript -->
+    <header></header>
+
+    <!-- Main content of the page -->
+    <main>
+        <!-- Contact Hero Section -->
+        <section class="contact-hero">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>We'd love to hear from you!</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-content">
+                    <!-- Contact Form Container -->
+                    <div class="contact-form-container">
+                        <h2>Send us a message</h2>
+                        <form id="contactForm" class="library-form">
+                            <div class="form-group">
+                                <label for="contactName">Name:</label>
+                                <input type="text" id="contactName" name="contactName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email:</label>
+                                <input type="email" id="contactEmail" name="contactEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Message:</label>
+                                <textarea id="contactMessage" name="contactMessage" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                            <p id="contactMessageStatus" class="message"></p>
+                        </form>
+                    </div>
+                    <!-- Contact Information (Address and Map) -->
+                    <div class="contact-info">
+                        <h2>Our Location</h2>
+                        <p><strong>Library Address:</strong> 123 University Road, Cityville, State, 12345</p>
+                        <div class="map-placeholder">
+                            <!-- Placeholder for a map image, will be replaced with actual map in a real project -->
+                            <img src="images/map-placeholder.jpg" alt="Library Location Map">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer section: dynamically loaded by JavaScript -->
+    <footer></footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" title="Go to top">Top</button>
+    <!-- Main JavaScript file -->
+    <script src="js/script.js"></script>
+    <script>
+      document.getElementById('contactForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const message = document.getElementById('contactMessage').value;
+        const subject = ''; // Subject field missing in form, sending empty string
+
+        try {
+          const response = await fetch('http://localhost:5000/api/contact', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name, email, subject, message })
+          });
+
+          const data = await response.json();
+          const messageDiv = document.getElementById('contactMessageStatus');
+
+          if (response.ok) {
+            messageDiv.style.color = 'green';
+            messageDiv.textContent = data.message;
+            document.getElementById('contactName').value = '';
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactMessage').value = '';
+          } else {
+            messageDiv.style.color = 'red';
+            messageDiv.textContent = data.message || 'Error sending message.';
+          }
+        } catch (error) {
+          console.error('Network error:', error);
+          document.getElementById('contactMessageStatus').style.color = 'red';
+          document.getElementById('contactMessageStatus').textContent = 'Network error. Please try again.';
+        }
+      });
+    </script>
+</body>
+</html>

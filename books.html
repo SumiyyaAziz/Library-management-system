@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Page Title -->
+    <title>Books - Library Management System</title>
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header section: dynamically loaded by JavaScript -->
+    <header></header>
+
+    <!-- Main content of the page -->
+    <main>
+        <!-- Catalog Hero Section -->
+        <section class="catalog-hero">
+            <div class="container">
+                <h1>Our Book Catalog</h1>
+                <p>Explore a world of knowledge at your fingertips.</p>
+            </div>
+        </section>
+
+        <!-- Book Catalog Section -->
+        <section class="book-catalog">
+            <div class="container">
+                <!-- Search and Filter Controls -->
+                <div class="search-filter">
+                    <input type="text" id="searchInput" placeholder="Search by title or author...">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="non-fiction">Non-Fiction</option>
+                        <option value="science">Science</option>
+                        <option value="history">History</option>
+                        <option value="biography">Biography</option>
+                    </select>
+                </div>
+                <!-- Book Grid where book cards will be dynamically loaded -->
+                <div class="book-grid" id="bookGrid">
+                    <!-- Book cards will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer section: dynamically loaded by JavaScript -->
+    <footer></footer>
+
+    <!-- Book Details Modal Popup -->
+    <div id="bookDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modalBookTitle"></h2>
+            <h3 id="modalBookAuthor"></h3>
+            <img id="modalBookImage" src="" alt="Book Cover">
+            <p id="modalBookDescription"></p>
+            <p><strong>Category:</strong> <span id="modalBookCategory"></span></p>
+            <p><strong>Availability:</strong> <span id="modalBookAvailability"></span></p>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" title="Go to top">Top</button>
+    <!-- Main JavaScript file -->
+    <script src="js/script.js"></script>
+</body>
+</html>

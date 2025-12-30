@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Page Title -->
+    <title>Admin Dashboard - Library Management System</title>
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Chart.js for statistics charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header section: dynamically loaded by JavaScript -->
+    <header></header>
+
+    <!-- Main content of the page -->
+    <main>
+        <!-- Dashboard Hero Section -->
+        <section class="dashboard-hero">
+            <div class="container">
+                <h1>Admin Dashboard</h1>
+                <p>Welcome, Admin! Manage your library effectively.</p>
+            </div>
+        </section>
+
+        <!-- Dashboard Statistics Section -->
+        <section class="dashboard-stats">
+            <div class="container">
+                <!-- Stat Cards Displaying Key Metrics -->
+                <div class="stat-cards">
+                    <div class="card stat-card">
+                        <h3>Total Books</h3>
+                        <p id="totalBooksCount">0</p>
+                    </div>
+                    <div class="card stat-card">
+                        <h3>Books Issued</h3>
+                        <p id="booksIssuedCount">0</p>
+                    </div>
+                    <div class="card stat-card">
+                        <h3>Total Students</h3>
+                        <p id="totalStudentsCount">0</p>
+                    </div>
+                </div>
+
+                <!-- Library Statistics Chart -->
+                <div class="dashboard-chart card">
+                    <h2>Library Statistics</h2>
+                    <canvas id="libraryStatsChart"></canvas>
+                </div>
+
+                <!-- Action Buttons for Navigation -->
+                <div class="dashboard-actions">
+                    <a href="books.html" class="btn">Manage Books</a>
+                    <a href="borrow.html" class="btn">Issue Book</a>
+                    <a href="return.html" class="btn">Return Book</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer section: dynamically loaded by JavaScript -->
+    <footer></footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" title="Go to top">Top</button>
+    <!-- Main JavaScript file -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <!-- Page Title -->
+    <title>Return Book - Library Management System</title>
+    <!-- External Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header section: dynamically loaded by JavaScript -->
+    <header></header>
+
+    <!-- Main content of the page -->
+    <main>
+        <!-- Return Hero Section -->
+        <section class="return-hero">
+            <div class="container">
+                <h1>Return a Book</h1>
+                <p>Enter the details to return an issued book.</p>
+            </div>
+        </section>
+
+        <!-- Return Form Section -->
+        <section class="return-form-section">
+            <div class="container">
+                <!-- Form to return a book -->
+                <form id="returnForm" class="library-form">
+                    <div class="form-group">
+                        <label for="returnRollNumber">Student Roll Number:</label>
+                        <input type="text" id="returnRollNumber" name="returnRollNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="returnBookTitle">Book Title:</label>
+                        <input type="text" id="returnBookTitle" name="returnBookTitle" required>
+                    </div>
+                    <button type="submit" class="btn">Return Book</button>
+                    <p id="returnMessage" class="message"></p>
+                </form>
+
+                <h2>Currently Issued Books</h2>
+                <!-- Table to display currently issued books -->
+                <div class="table-responsive">
+                    <table id="currentIssuedBooksTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll Number</th>
+                                <th>Book Title</th>
+                                <th>Issue Date</th>
+                                <th>Return Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Issued books will be dynamically displayed here by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer section: dynamically loaded by JavaScript -->
+    <footer></footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" title="Go to top">Top</button>
+    <!-- Main JavaScript file -->
+    <script src="js/script.js"></script>
+    <script>
+      document.getElementById('returnForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const rollNumber = document.getElementById('returnRollNumber').value;
+        const bookTitle = document.getElementById('returnBookTitle').value;
+
+        try {
+          const response = await fetch('http://localhost:5000/api/return', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                rollNumber: rollNumber,
+                bookTitle: bookTitle
+            })
+          });
+
+          const data = await response.json();
+          const messageDiv = document.getElementById('returnMessage');
+
+          if (response.ok) {
+            messageDiv.style.color = 'green';
+            messageDiv.textContent = data.message;
+            document.getElementById('returnRollNumber').value = '';
+            document.getElementById('returnBookTitle').value = '';
+          } else {
+            messageDiv.style.color = 'red';
+            messageDiv.textContent = data.message || 'Error returning book.';
+          }
+        } 
+        
+      });
+    </script>
+</body>
+</html>
